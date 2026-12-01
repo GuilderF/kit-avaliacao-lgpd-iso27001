@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# relatórios gerados localmente (o exemplo fica versionado)
+relatorio/
+# respostas reais de clientes NUNCA devem ir para o repositório
+respostas*.yaml
+!exemplos/respostas_exemplo.yaml
+minhas_respostas.yaml

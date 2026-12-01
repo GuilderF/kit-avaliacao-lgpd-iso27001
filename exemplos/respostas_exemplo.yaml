@@ -1,0 +1,39 @@
+# Exemplo com empresa FICTÍCIA. Nenhum dado é real.
+# Escala: 0 Inexistente · 1 Inicial · 2 Definido · 3 Gerenciado
+
+empresa: "Exemplo Logística S.A. (fictícia)"
+data: "2026-12-01"
+avaliador: "Avaliação de demonstração"
+
+respostas:
+  "6.1.2": {nota: 1, evidencia: "Riscos levantados uma vez, em planilha, sem revisão desde então"}
+  "5.1":   {nota: 2, evidencia: "Política aprovada pela diretoria em 2025"}
+  "5.2":   {nota: 1, evidencia: "Encarregado indicado informalmente, sem ato de nomeação"}
+  "5.9":   {nota: 1, evidencia: "Inventário de TI existe, mas não identifica bases com dados pessoais"}
+  "5.12":  {nota: 0, evidencia: "Não há critério de classificação"}
+  "5.15":  {nota: 2, evidencia: "Perfis de acesso definidos no ERP"}
+  "5.18":  {nota: 1, evidencia: "Contas de ex-colaboradores encontradas ativas na amostra"}
+  "5.19":  {nota: 0, evidencia: "Fornecedores contratados sem avaliação de segurança"}
+  "5.20":  {nota: 1, evidencia: "Cláusula de confidencialidade genérica, sem prazo para aviso de incidente"}
+  "5.23":  {nota: 1, evidencia: "Três serviços de nuvem sem dono definido"}
+  "5.24":  {nota: 1, evidencia: "Plano de TI sem papel do jurídico nem da comunicação"}
+  "5.25":  {nota: 0, evidencia: "Sem critério para avaliar risco ou dano relevante aos titulares"}
+  "5.26":  {nota: 1, evidencia: "Último incidente tratado sem registro das ações"}
+  "5.28":  {nota: 0, evidencia: "Sem procedimento de preservação de evidências"}
+  "5.30":  {nota: 1, evidencia: "Prazos de recuperação definidos, nunca testados"}
+  "5.34":  {nota: 2, evidencia: "Registro das operações feito em 2025, atendimento a titulares por e-mail"}
+  "5.35":  {nota: 1, evidencia: "Uma auditoria externa em 2023"}
+  "6.3":   {nota: 2, evidencia: "Treinamento anual obrigatório, sem simulação de phishing"}
+  "6.6":   {nota: 3, evidencia: "Termo padrão assinado na admissão, com vigência pós-contrato"}
+  "6.8":   {nota: 1, evidencia: "Relatos chegam por e-mail ao suporte, sem registro"}
+  "8.2":   {nota: 1, evidencia: "Conta administrativa compartilhada pela equipe de TI"}
+  "8.5":   {nota: 2, evidencia: "MFA no e-mail e VPN; ERP ainda sem MFA"}
+  "8.7":   {nota: 3, evidencia: "EDR em todos os endpoints, alertas acompanhados"}
+  "8.8":   {nota: 1, evidencia: "Varredura trimestral, sem prazo para correção"}
+  "8.10":  {nota: 0, evidencia: "Sem prazos de retenção definidos"}
+  "8.13":  {nota: 2, evidencia: "Backup diário; cópia isolada só para o ERP"}
+  "8.15":  {nota: 1, evidencia: "Logs locais, sobrescritos em 7 dias"}
+  "8.16":  {nota: 0, evidencia: "Sem monitoramento centralizado"}
+  "8.20":  {nota: 2, evidencia: "Rede de convidados separada; regras de firewall documentadas"}
+  "8.24":  {nota: 2, evidencia: "TLS em todos os sistemas; banco do ERP sem criptografia em repouso"}
+  "8.25":  {nota: 1, evidencia: "Requisitos de segurança só em projetos grandes"}

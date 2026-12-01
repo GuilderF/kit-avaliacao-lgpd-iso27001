@@ -1,0 +1,374 @@
+# Mapa de controles: ISO/IEC 27001:2022 x NIST CSF 2.0 x LGPD (Lei 13.709/2018)
+#
+# - Títulos e descrições são resumos do autor. O texto da norma ISO não é reproduzido.
+# - O mapeamento é uma interpretação do autor para apoiar avaliações. Não substitui
+#   auditoria de certificação nem parecer jurídico.
+# - peso: 1 (baixo) a 3 (alto), conforme o impacto típico da ausência do controle.
+
+versao: "1.0"
+
+escala:
+  0: "Inexistente: o controle não existe."
+  1: "Inicial: existe de forma informal ou só em parte da empresa."
+  2: "Definido: está documentado, aprovado e aplicado na maior parte da empresa."
+  3: "Gerenciado: está aplicado em toda a empresa, é medido e revisado periodicamente."
+
+nist_csf:
+  GV.OC: {funcao: GV, nome: "Contexto organizacional"}
+  GV.RM: {funcao: GV, nome: "Estratégia de gestão de riscos"}
+  GV.RR: {funcao: GV, nome: "Papéis, responsabilidades e autoridades"}
+  GV.PO: {funcao: GV, nome: "Políticas"}
+  GV.OV: {funcao: GV, nome: "Supervisão"}
+  GV.SC: {funcao: GV, nome: "Gestão de riscos da cadeia de suprimentos"}
+  ID.AM: {funcao: ID, nome: "Gestão de ativos"}
+  ID.RA: {funcao: ID, nome: "Avaliação de riscos"}
+  ID.IM: {funcao: ID, nome: "Melhoria"}
+  PR.AA: {funcao: PR, nome: "Identidade, autenticação e controle de acesso"}
+  PR.AT: {funcao: PR, nome: "Conscientização e treinamento"}
+  PR.DS: {funcao: PR, nome: "Segurança de dados"}
+  PR.PS: {funcao: PR, nome: "Segurança de plataformas"}
+  PR.IR: {funcao: PR, nome: "Resiliência da infraestrutura"}
+  DE.CM: {funcao: DE, nome: "Monitoramento contínuo"}
+  DE.AE: {funcao: DE, nome: "Análise de eventos adversos"}
+  RS.MA: {funcao: RS, nome: "Gestão de incidentes"}
+  RS.AN: {funcao: RS, nome: "Análise de incidentes"}
+  RS.CO: {funcao: RS, nome: "Comunicação de incidentes"}
+  RS.MI: {funcao: RS, nome: "Mitigação de incidentes"}
+  RC.RP: {funcao: RC, nome: "Execução do plano de recuperação"}
+  RC.CO: {funcao: RC, nome: "Comunicação da recuperação"}
+
+funcoes_nist:
+  GV: "Governar"
+  ID: "Identificar"
+  PR: "Proteger"
+  DE: "Detectar"
+  RS: "Responder"
+  RC: "Recuperar"
+
+artigos_lgpd:
+  6: "Princípios, incluindo segurança, prevenção e prestação de contas"
+  11: "Tratamento de dados pessoais sensíveis"
+  15: "Término do tratamento"
+  16: "Eliminação dos dados após o término do tratamento"
+  33: "Transferência internacional de dados"
+  37: "Registro das operações de tratamento"
+  38: "Relatório de impacto à proteção de dados (RIPD)"
+  39: "Operador trata dados conforme instruções do controlador"
+  41: "Encarregado pelo tratamento de dados (DPO)"
+  42: "Responsabilidade por danos e solidariedade do operador"
+  46: "Medidas de segurança técnicas e administrativas, desde a concepção"
+  47: "Dever de segurança de quem participa do tratamento, mesmo após o término"
+  48: "Comunicação de incidente de segurança à ANPD e aos titulares"
+  49: "Sistemas estruturados para atender requisitos de segurança"
+  50: "Boas práticas e programa de governança em privacidade"
+
+controles:
+  - id: "6.1.2"
+    tipo: clausula
+    tema: "Cláusulas de gestão"
+    titulo: "Avaliação de riscos de segurança da informação"
+    descricao: "Processo definido para identificar, analisar e avaliar riscos, com critérios de aceitação e responsáveis por cada risco."
+    pergunta: "A empresa tem um processo documentado de avaliação de riscos, repetido periodicamente, com responsável por cada risco?"
+    peso: 3
+    nist_csf: [ID.RA, GV.RM]
+    lgpd: ["Art. 38", "Art. 50, §2º, I, d"]
+
+  - id: "5.1"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Políticas de segurança da informação"
+    descricao: "Política geral e políticas por tema, aprovadas pela direção, comunicadas e revisadas."
+    pergunta: "Existe política de segurança aprovada pela direção, comunicada aos colaboradores e revisada pelo menos uma vez por ano?"
+    peso: 2
+    nist_csf: [GV.PO]
+    lgpd: ["Art. 46", "Art. 50, §2º, I, a"]
+
+  - id: "5.2"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Papéis e responsabilidades em segurança"
+    descricao: "Responsabilidades de segurança e privacidade atribuídas a pessoas nomeadas, incluindo o encarregado."
+    pergunta: "Os responsáveis por segurança da informação e o encarregado de dados (DPO) estão formalmente nomeados, com atribuições definidas?"
+    peso: 2
+    nist_csf: [GV.RR]
+    lgpd: ["Art. 41", "Art. 50"]
+
+  - id: "5.9"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Inventário de informações e ativos"
+    descricao: "Inventário atualizado de sistemas, bases de dados e demais ativos, com dono definido."
+    pergunta: "Existe inventário atualizado dos ativos e das bases que contêm dados pessoais, com dono de cada item?"
+    peso: 3
+    nist_csf: [ID.AM]
+    lgpd: ["Art. 37"]
+
+  - id: "5.12"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Classificação da informação"
+    descricao: "Critérios para classificar informações por sensibilidade, incluindo dados pessoais sensíveis."
+    pergunta: "As informações são classificadas por sensibilidade, com identificação clara dos dados pessoais sensíveis?"
+    peso: 2
+    nist_csf: [ID.AM, PR.DS]
+    lgpd: ["Art. 11"]
+
+  - id: "5.15"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Controle de acesso"
+    descricao: "Regras de acesso baseadas em necessidade de conhecer e menor privilégio."
+    pergunta: "O acesso a sistemas e dados segue regras documentadas de menor privilégio e necessidade de conhecer?"
+    peso: 3
+    nist_csf: [PR.AA]
+    lgpd: ["Art. 46"]
+
+  - id: "5.18"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Direitos de acesso"
+    descricao: "Concessão, revisão periódica e remoção de acessos, inclusive no desligamento."
+    pergunta: "Os acessos são revisados periodicamente e removidos no mesmo dia do desligamento ou mudança de função?"
+    peso: 3
+    nist_csf: [PR.AA]
+    lgpd: ["Art. 46", "Art. 47"]
+
+  - id: "5.19"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Segurança na relação com fornecedores"
+    descricao: "Avaliação de risco de fornecedores que acessam ou tratam informações da empresa."
+    pergunta: "Fornecedores que tratam dados ou acessam sistemas passam por avaliação de segurança antes da contratação?"
+    peso: 3
+    nist_csf: [GV.SC]
+    lgpd: ["Art. 39", "Art. 42"]
+
+  - id: "5.20"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Segurança nos contratos com fornecedores"
+    descricao: "Cláusulas de segurança, confidencialidade, proteção de dados e notificação de incidentes nos contratos."
+    pergunta: "Os contratos com operadores de dados têm cláusulas de segurança, proteção de dados e prazo para avisar sobre incidentes?"
+    peso: 3
+    nist_csf: [GV.SC]
+    lgpd: ["Art. 39", "Art. 46"]
+
+  - id: "5.23"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Segurança no uso de serviços em nuvem"
+    descricao: "Regras para contratar, configurar e sair de serviços em nuvem, incluindo localização dos dados."
+    pergunta: "A empresa sabe em quais serviços de nuvem estão seus dados, em que países ficam e quem é responsável pela configuração de segurança?"
+    peso: 2
+    nist_csf: [GV.SC, PR.DS]
+    lgpd: ["Art. 33", "Art. 46"]
+
+  - id: "5.24"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Planejamento da gestão de incidentes"
+    descricao: "Plano de resposta a incidentes com papéis, contatos, critérios de escalonamento e trilha jurídica."
+    pergunta: "Existe plano de resposta a incidentes documentado, com papéis definidos, incluindo as áreas jurídica e de comunicação?"
+    peso: 3
+    nist_csf: [RS.MA]
+    lgpd: ["Art. 48", "Art. 50, §2º, I, g"]
+
+  - id: "5.25"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Avaliação de eventos de segurança"
+    descricao: "Critérios para decidir se um evento é incidente e se há risco ou dano relevante aos titulares."
+    pergunta: "Há critérios definidos para classificar um evento como incidente e avaliar se ele gera risco ou dano relevante aos titulares?"
+    peso: 3
+    nist_csf: [DE.AE]
+    lgpd: ["Art. 48"]
+
+  - id: "5.26"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Resposta a incidentes"
+    descricao: "Contenção, erradicação e comunicação de incidentes conforme o plano."
+    pergunta: "Os incidentes são tratados conforme o plano, com registro das ações e comunicação à ANPD e aos titulares quando exigido?"
+    peso: 3
+    nist_csf: [RS.MI, RS.CO]
+    lgpd: ["Art. 48"]
+
+  - id: "5.28"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Coleta de evidências"
+    descricao: "Procedimento para coletar e preservar evidências com integridade e cadeia de custódia."
+    pergunta: "Existe procedimento para coletar e preservar evidências de incidentes com registro de cadeia de custódia?"
+    peso: 2
+    nist_csf: [RS.AN]
+    lgpd: ["Art. 6º, X"]
+
+  - id: "5.30"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Prontidão de TIC para continuidade"
+    descricao: "Capacidade de recuperar sistemas críticos dentro de prazos definidos e testados."
+    pergunta: "Os sistemas críticos têm prazos de recuperação definidos e o plano de recuperação foi testado no último ano?"
+    peso: 3
+    nist_csf: [RC.RP, PR.IR]
+    lgpd: ["Art. 46"]
+
+  - id: "5.34"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Privacidade e proteção de dados pessoais"
+    descricao: "Programa de privacidade com bases legais, registro das operações, atendimento a titulares e RIPD."
+    pergunta: "A empresa mantém registro das operações de tratamento, bases legais definidas e processo para atender pedidos dos titulares?"
+    peso: 3
+    nist_csf: [GV.OC, PR.DS]
+    lgpd: ["Art. 6º", "Art. 37", "Art. 38", "Art. 41"]
+
+  - id: "5.35"
+    tipo: anexo_a
+    tema: Organizacional
+    titulo: "Revisão independente da segurança"
+    descricao: "Avaliações periódicas por pessoa ou empresa independente da área avaliada."
+    pergunta: "A segurança da informação passa por revisão independente (auditoria interna ou externa) pelo menos uma vez por ano?"
+    peso: 2
+    nist_csf: [GV.OV]
+    lgpd: ["Art. 50, §2º, I, h"]
+
+  - id: "6.3"
+    tipo: anexo_a
+    tema: Pessoas
+    titulo: "Conscientização e treinamento"
+    descricao: "Treinamento periódico em segurança e privacidade, incluindo simulações de phishing."
+    pergunta: "Os colaboradores recebem treinamento de segurança e privacidade pelo menos uma vez por ano, com simulações de phishing?"
+    peso: 2
+    nist_csf: [PR.AT]
+    lgpd: ["Art. 50"]
+
+  - id: "6.6"
+    tipo: anexo_a
+    tema: Pessoas
+    titulo: "Acordos de confidencialidade"
+    descricao: "Termos de confidencialidade assinados por colaboradores e terceiros, válidos após o fim do vínculo."
+    pergunta: "Colaboradores e terceiros assinam termo de confidencialidade que continua valendo após o fim do vínculo?"
+    peso: 1
+    nist_csf: [GV.RR]
+    lgpd: ["Art. 47"]
+
+  - id: "6.8"
+    tipo: anexo_a
+    tema: Pessoas
+    titulo: "Relato de eventos de segurança"
+    descricao: "Canal simples e conhecido para qualquer pessoa reportar suspeitas de incidente."
+    pergunta: "Existe um canal conhecido por todos para reportar suspeitas de incidente, e os relatos são registrados?"
+    peso: 2
+    nist_csf: [DE.AE]
+    lgpd: ["Art. 48"]
+
+  - id: "8.2"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Direitos de acesso privilegiado"
+    descricao: "Contas administrativas restritas, nominais, monitoradas e revisadas."
+    pergunta: "As contas administrativas são nominais, restritas ao mínimo necessário e com uso registrado?"
+    peso: 3
+    nist_csf: [PR.AA]
+    lgpd: ["Art. 46"]
+
+  - id: "8.5"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Autenticação segura"
+    descricao: "Autenticação forte, com MFA em acessos remotos, e-mail e sistemas críticos."
+    pergunta: "O MFA está ativo para e-mail, acesso remoto e sistemas com dados pessoais?"
+    peso: 3
+    nist_csf: [PR.AA]
+    lgpd: ["Art. 46"]
+
+  - id: "8.7"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Proteção contra malware"
+    descricao: "Proteção de endpoints e servidores contra código malicioso, com alertas acompanhados."
+    pergunta: "Todos os endpoints e servidores têm proteção contra malware (antivírus ou EDR) atualizada e com alertas acompanhados?"
+    peso: 3
+    nist_csf: [PR.PS, DE.CM]
+    lgpd: ["Art. 46"]
+
+  - id: "8.8"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Gestão de vulnerabilidades técnicas"
+    descricao: "Varreduras, testes de invasão e correção de vulnerabilidades em prazos definidos por criticidade."
+    pergunta: "A empresa faz varredura de vulnerabilidades periódica e corrige as críticas dentro de um prazo definido?"
+    peso: 3
+    nist_csf: [ID.RA]
+    lgpd: ["Art. 46"]
+
+  - id: "8.10"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Exclusão de informações"
+    descricao: "Eliminação segura de dados quando não forem mais necessários, com prazos de retenção definidos."
+    pergunta: "Há prazos de retenção definidos e os dados pessoais são eliminados de forma segura quando o prazo termina?"
+    peso: 2
+    nist_csf: [PR.DS]
+    lgpd: ["Art. 15", "Art. 16"]
+
+  - id: "8.13"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Backup de informações"
+    descricao: "Cópias de segurança protegidas, com uma cópia isolada ou imutável e restauração testada."
+    pergunta: "Os backups têm uma cópia isolada ou imutável, e a restauração é testada periodicamente?"
+    peso: 3
+    nist_csf: [PR.DS]
+    lgpd: ["Art. 46"]
+
+  - id: "8.15"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Registro de logs"
+    descricao: "Logs de eventos relevantes gerados, protegidos contra alteração e guardados por prazo definido."
+    pergunta: "Os sistemas críticos geram logs de acesso e de eventos de segurança, protegidos e guardados por prazo definido?"
+    peso: 3
+    nist_csf: [PR.PS]
+    lgpd: ["Art. 6º, X", "Art. 46"]
+
+  - id: "8.16"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Monitoramento de atividades"
+    descricao: "Monitoramento de redes, sistemas e usuários para detectar comportamento anômalo."
+    pergunta: "Os logs são monitorados (por SIEM ou equipe dedicada) com alertas para comportamento suspeito?"
+    peso: 3
+    nist_csf: [DE.CM]
+    lgpd: ["Art. 46", "Art. 50, §2º, I, h"]
+
+  - id: "8.20"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Segurança de redes"
+    descricao: "Redes protegidas e segmentadas, com regras de firewall revisadas."
+    pergunta: "A rede é segmentada e as regras de firewall são documentadas e revisadas periodicamente?"
+    peso: 2
+    nist_csf: [PR.IR]
+    lgpd: ["Art. 46"]
+
+  - id: "8.24"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Uso de criptografia"
+    descricao: "Criptografia de dados pessoais em trânsito e em repouso, com gestão de chaves."
+    pergunta: "Os dados pessoais são criptografados em trânsito e em repouso, com gestão das chaves definida?"
+    peso: 3
+    nist_csf: [PR.DS]
+    lgpd: ["Art. 46", "Art. 48, §3º"]
+
+  - id: "8.25"
+    tipo: anexo_a
+    tema: Tecnológico
+    titulo: "Ciclo de desenvolvimento seguro"
+    descricao: "Segurança e privacidade consideradas desde a concepção de sistemas e produtos."
+    pergunta: "Novos sistemas e produtos passam por requisitos de segurança e privacidade desde a concepção?"
+    peso: 2
+    nist_csf: [PR.PS]
+    lgpd: ["Art. 46, §2º", "Art. 49"]
