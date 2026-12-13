@@ -1,3 +1,5 @@
+![Kit LGPD + ISO 27001](assets/banner.webp)
+
 # Kit de avaliação LGPD + ISO 27001
 
 [English version](README.en.md)
